@@ -1,67 +1,15 @@
 <!doctype html>
-<html lang="my">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f35"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>Myanmar Digital Library</title><link rel="stylesheet" href="style.css">
-</head>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f35"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><title>Myanmar Digital Library</title><link rel="stylesheet" href="./style.css"></head>
 <body>
-<header><div><h1>📚 Myanmar Digital Library</h1><p data-t="subtitle">စာကြည့်တိုက် စီမံခန့်ခွဲမှုစနစ်</p></div><div class="header-actions"><button id="installBtn" hidden>Install App</button><button id="language">English</button></div></header>
-<main>
-<section class="hero"><h2 data-t="welcome">စာပေကမ္ဘာမှ ကြိုဆိုပါတယ်</h2><p data-t="tagline">စာအုပ်များကို စနစ်တကျ စီမံခန့်ခွဲပြီး အသိပညာမျှဝေပါ။</p></section>
-<section class="stats">
-<div><small data-t="total">စာအုပ်စုစုပေါင်း</small><strong id="total">0</strong></div>
-<div><small data-t="physical">စာအုပ်အစစ်</small><strong id="physical">0</strong></div>
-<div><small data-t="digital">Digital စာအုပ်</small><strong id="digital">0</strong></div>
-<div><small data-t="loans">ငှားထားဆဲ</small><strong id="loanCount">0</strong></div>
-</section>
+<header><div><h1>📚 Myanmar Digital Library</h1><p data-t="subtitle">စာကြည့်တိုက် စီမံခန့်ခွဲမှုစနစ်</p></div><div class="header-actions"><span id="accountLabel"></span><button id="importLocalBtn" class="secondary" hidden data-t="importLocal">ဒီစက်က ဒေတာဟောင်း ထည့်ရန်</button><button id="signOutBtn" hidden data-t="signOut">ထွက်ရန်</button><button id="language">English</button></div></header>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<section id="authPanel" class="panel auth-panel"><h2 data-t="signInTitle">စာကြည့်တိုက်အကောင့် ဝင်ရန်</h2><p class="muted" data-t="authHelp">ဖုန်းနဲ့ ကွန်ပျူတာမှာ အကောင့်တစ်ခုတည်း အသုံးပြုပါ။</p><form id="authForm"><label><span data-t="email">အီးမေးလ်</span><input id="authEmail" type="email" autocomplete="email" required></label><label><span data-t="password">စကားဝှက်</span><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required></label><div class="auth-actions"><button type="button" id="signInBtn" data-t="signIn">ဝင်ရန်</button><button type="button" id="signUpBtn" class="secondary" data-t="signUp">အကောင့်အသစ်ဖွင့်ရန်</button></div></form><p class="note" data-t="authNote">အကောင့်ဖွင့်ပြီးနောက် အီးမေးလ်အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။</p></section>
+<main id="libraryApp" class="hide"><section class="hero"><h2 data-t="welcome">စာပေကမ္ဘာမှ ကြိုဆိုပါတယ်</h2><p data-t="tagline">စာအုပ်များကို စနစ်တကျ စီမံခန့်ခွဲပြီး အသိပညာမျှဝေပါ။</p></section>
+<section class="stats"><div><small data-t="total">စာအုပ်စုစုပေါင်း</small><strong id="total">0</strong></div><div><small data-t="physical">စာအုပ်အစစ်</small><strong id="physical">0</strong></div><div><small data-t="digital">Digital စာအုပ်</small><strong id="digital">0</strong></div><div><small data-t="loans">ငှားထားဆဲ</small><strong id="loanCount">0</strong></div></section>
 <nav><button class="tab active" data-panel="books" data-t="books">စာအုပ်များ</button><button class="tab" data-panel="members" data-t="members">အသင်းဝင်များ</button><button class="tab" data-panel="borrow" data-t="borrow">ငှား/ပြန်အပ်</button></nav>
-<section class="panel" id="books">
-<h2 data-t="addBook">စာအုပ်ထည့်ရန်</h2>
-<form id="bookForm" class="formgrid">
-<label><span data-t="title">စာအုပ်အမည်</span><input id="bookTitle" required></label>
-<label><span data-t="author">စာရေးသူ</span><input id="bookAuthor" required></label>
-<label><span data-t="category">အမျိုးအစား</span><input id="category"></label>
-<label><span data-t="type">စာအုပ်အမျိုးအစား</span><select id="bookType"><option value="physical">စာအုပ်အစစ်</option><option value="digital">Digital PDF</option></select></label>
-<label><span data-t="quantity">အရေအတွက်</span><input id="quantity" type="number" min="1" value="1"></label>
-<label><span>PDF Link</span><input id="pdf" type="url" placeholder="https://..."></label>
-<button type="submit" data-t="saveBook">သိမ်းဆည်းရန်</button>
-</form>
-<div class="tools"><input id="search" placeholder="စာအုပ်အမည် / စာရေးသူ ရှာရန်"><select id="filter"><option value="all">အားလုံး</option><option value="physical">စာအုပ်အစစ်</option><option value="digital">Digital PDF</option></select></div>
-<div class="tablewrap"><table><thead><tr><th data-t="title">စာအုပ်အမည်</th><th data-t="author">စာရေးသူ</th><th data-t="type">အမျိုးအစား</th><th data-t="available">ကျန်ရှိ</th><th data-t="action">လုပ်ဆောင်ချက်</th></tr></thead><tbody id="bookRows"></tbody></table></div>
-<p class="note" data-t="note">ဤအစမ်းဗားရှင်းတွင် ဒေတာများကို လက်ရှိ Browser ထဲတွင်သာ သိမ်းဆည်းထားပါသည်။</p>
-</section>
-<section class="panel hide" id="members"><h2 data-t="members">အသင်းဝင်များ</h2>
-<form id="memberForm" class="formgrid">
-<label><span data-t="name">အမည်</span><input id="memberName" required></label>
-<label><span data-t="phone">ဖုန်း</span><input id="memberPhone"></label>
-<label><span>Email</span><input id="memberEmail" type="email"></label>
-<button type="submit" data-t="addMember">အသင်းဝင်ထည့်ရန်</button>
-</form><div class="tablewrap"><table><thead><tr><th data-t="name">အမည်</th><th data-t="phone">ဖုန်း</th><th>Email</th><th data-t="action">လုပ်ဆောင်ချက်</th></tr></thead><tbody id="memberRows"></tbody></table></div>
-</section>
-<section class="panel hide" id="borrow"><h2 data-t="borrow">စာအုပ်ငှား/ပြန်အပ်</h2>
-<form id="loanForm" class="formgrid"><label><span data-t="member">အသင်းဝင်</span><select id="loanMember" required></select></label><label><span data-t="book">စာအုပ်</span><select id="loanBook" required></select></label><button type="submit" data-t="lend">ငှားရမ်းမှတ်တမ်းတင်ရန်</button></form>
-<div class="tablewrap"><table><thead><tr><th data-t="member">အသင်းဝင်</th><th data-t="book">စာအုပ်</th><th data-t="date">ရက်စွဲ</th><th data-t="status">အခြေအနေ</th><th data-t="action">လုပ်ဆောင်ချက်</th></tr></thead><tbody id="loanRows"></tbody></table></div>
-</section>
-</main><footer>Myanmar Digital Library · Starter version</footer>
-<script src="./app.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
-}
-let installPrompt = null;
-const installButton = document.getElementById("installBtn");
-window.addEventListener("beforeinstallprompt", event => {
-  event.preventDefault();
-  installPrompt = event;
-  installButton.hidden = false;
-});
-installButton.addEventListener("click", async () => {
-  if (!installPrompt) return;
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt = null;
-  installButton.hidden = true;
-});
-</script>
+<section class="panel" id="books"><h2 data-t="addBook">စာအုပ်ထည့်ရန်</h2><form id="bookForm" class="formgrid"><label><span data-t="title">စာအုပ်အမည်</span><input id="bookTitle" required maxlength="200"></label><label><span data-t="author">စာရေးသူ</span><input id="bookAuthor" required maxlength="200"></label><label><span data-t="category">အမျိုးအစား</span><input id="category" maxlength="100"></label><label><span data-t="type">စာအုပ်အမျိုးအစား</span><select id="bookType"><option value="physical" data-t="physicalOption">စာအုပ်အစစ်</option><option value="digital" data-t="digitalOption">Digital PDF</option></select></label><label><span data-t="quantity">အရေအတွက်</span><input id="quantity" type="number" min="1" max="10000" value="1" required></label><label><span data-t="pdfLink">PDF Link</span><input id="pdf" type="url" placeholder="https://..."></label><button type="submit" data-t="saveBook">သိမ်းဆည်းရန်</button></form><div class="tools"><input id="search" data-placeholder="search" placeholder="စာအုပ်အမည် / စာရေးသူ ရှာရန်"><select id="filter"><option value="all" data-t="allTypes">အားလုံး</option><option value="physical" data-t="physicalOption">စာအုပ်အစစ်</option><option value="digital" data-t="digitalOption">Digital PDF</option></select><button type="button" class="secondary" id="refreshBtn" data-t="refresh">ပြန်လည်ဖတ်ရန်</button></div><div class="tablewrap"><table><thead><tr><th data-t="title">စာအုပ်အမည်</th><th data-t="author">စာရေးသူ</th><th data-t="type">အမျိုးအစား</th><th data-t="available">ကျန်ရှိ</th><th data-t="action">လုပ်ဆောင်ချက်</th></tr></thead><tbody id="bookRows"></tbody></table></div></section>
+<section class="panel hide" id="members"><h2 data-t="members">အသင်းဝင်များ</h2><form id="memberForm" class="formgrid"><label><span data-t="name">အမည်</span><input id="memberName" required maxlength="150"></label><label><span data-t="phone">ဖုန်း</span><input id="memberPhone" maxlength="40"></label><label><span>Email</span><input id="memberEmail" type="email" maxlength="200"></label><button type="submit" data-t="addMember">အသင်းဝင်ထည့်ရန်</button></form><div class="tablewrap"><table><thead><tr><th data-t="name">အမည်</th><th data-t="phone">ဖုန်း</th><th>Email</th><th data-t="action">လုပ်ဆောင်ချက်</th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
+<section class="panel hide" id="borrow"><h2 data-t="borrow">စာအုပ်ငှား/ပြန်အပ်</h2><form id="loanForm" class="formgrid"><label><span data-t="member">အသင်းဝင်</span><select id="loanMember" required></select></label><label><span data-t="book">စာအုပ်</span><select id="loanBook" required></select></label><button type="submit" data-t="lend">ငှားရမ်းမှတ်တမ်းတင်ရန်</button></form><div class="tablewrap"><table><thead><tr><th data-t="member">အသင်းဝင်</th><th data-t="book">စာအုပ်</th><th data-t="date">ရက်စွဲ</th><th data-t="status">အခြေအနေ</th><th data-t="action">လုပ်ဆောင်ချက်</th></tr></thead><tbody id="loanRows"></tbody></table></div></section>
+<p class="note" data-t="cloudNote">Cloud Database သို့ ချိတ်ဆက်ထားသည်။</p></main><footer>Myanmar Digital Library · Cloud-connected version</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./app.js"></script><script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));</script>
 </body></html>
