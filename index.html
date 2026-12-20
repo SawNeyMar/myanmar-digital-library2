@@ -2,11 +2,11 @@
 <html lang="my">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f35"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#173f35"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Myanmar Digital Library</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div><h1>📚 Myanmar Digital Library</h1><p data-t="subtitle">စာကြည့်တိုက် စီမံခန့်ခွဲမှုစနစ်</p></div><button id="language">English</button></header>
+<header><div><h1>📚 Myanmar Digital Library</h1><p data-t="subtitle">စာကြည့်တိုက် စီမံခန့်ခွဲမှုစနစ်</p></div><div class="header-actions"><button id="installBtn" hidden>Install App</button><button id="language">English</button></div></header>
 <main>
 <section class="hero"><h2 data-t="welcome">စာပေကမ္ဘာမှ ကြိုဆိုပါတယ်</h2><p data-t="tagline">စာအုပ်များကို စနစ်တကျ စီမံခန့်ခွဲပြီး အသိပညာမျှဝေပါ။</p></section>
 <section class="stats">
@@ -44,5 +44,24 @@
 <div class="tablewrap"><table><thead><tr><th data-t="member">အသင်းဝင်</th><th data-t="book">စာအုပ်</th><th data-t="date">ရက်စွဲ</th><th data-t="status">အခြေအနေ</th><th data-t="action">လုပ်ဆောင်ချက်</th></tr></thead><tbody id="loanRows"></tbody></table></div>
 </section>
 </main><footer>Myanmar Digital Library · Starter version</footer>
-<script src="app.js"></script>
+<script src="./app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+}
+let installPrompt = null;
+const installButton = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installButton.hidden = true;
+});
+</script>
 </body></html>
