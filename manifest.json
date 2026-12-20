@@ -1,0 +1,9 @@
+{
+  "name": "Myanmar Digital Library",
+  "short_name": "My Library",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7faf7",
+  "theme_color": "#173f35",
+  "icons": []
+}
